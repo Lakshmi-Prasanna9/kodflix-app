@@ -1,0 +1,110 @@
+.banner {
+  position: relative;
+  height: 80vh;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  color: white;
+  object-fit: contain;
+}
+
+.banner__contents {
+  margin-left: 4%;
+  padding-top: 25vh;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.banner__title {
+  font-size: 3rem;
+  font-weight: 800;
+  padding-bottom: 0.3rem;
+  max-width: 600px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.banner__buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.banner__button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.banner__button--play {
+  background-color: white;
+  color: black;
+}
+
+.banner__button--play:hover {
+  background-color: rgba(255, 255, 255, 0.75);
+}
+
+.banner__button--info {
+  background-color: rgba(109, 109, 110, 0.7);
+  color: white;
+}
+
+.banner__button--info:hover {
+  background-color: rgba(109, 109, 110, 0.4);
+}
+
+.banner__description {
+  max-width: 500px;
+  padding-top: 1rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.banner--fadeBottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 7.4rem;
+  background-image: linear-gradient(
+    180deg,
+    transparent,
+    rgba(20, 20, 20, 0.61),
+    #141414
+  );
+}
+
+@media (max-width: 768px) {
+  .banner {
+    height: 60vh;
+  }
+  
+  .banner__contents {
+    padding-top: 15vh;
+    margin-left: 20px;
+  }
+  
+  .banner__title {
+    font-size: 2rem;
+  }
+  
+  .banner__description {
+    font-size: 0.9rem;
+    max-width: 90%;
+  }
+  
+  .banner__button {
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+  }
+}
