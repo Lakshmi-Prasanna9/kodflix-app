@@ -1,8 +1,13 @@
 import { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 import './Navbar.css';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [showDropdown, setShowDropdown] = useState(false);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,10 +18,17 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
+
   return (
     <nav className={`navbar ${isScrolled ? 'navbar--scrolled' : ''}`}>
       <div className="navbar__left">
-        <h1 className="navbar__logo">MOVIEFLIX</h1>
+        <Link to="/browse" className="navbar__logo-link">
+          <h1 className="navbar__logo">MOVIEFLIX</h1>
+        </Link>
         <ul className="navbar__links">
           <li className="navbar__link navbar__link--active">Home</li>
           <li className="navbar__link">TV Shows</li>
@@ -36,11 +48,33 @@ const Navbar = () => {
             <path d="M15 17H20L18.5951 15.5951C18.2141 15.2141 18 14.6973 18 14.1585V11C18 8.38757 16.3304 6.16509 14 5.34142V5C14 3.89543 13.1046 3 12 3C10.8954 3 10 3.89543 10 5V5.34142C7.66962 6.16509 6 8.38757 6 11V14.1585C6 14.6973 5.78595 15.2141 5.40493 15.5951L4 17H9M15 17V18C15 19.6569 13.6569 21 12 21C10.3431 21 9 19.6569 9 18V17M15 17H9" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
           </svg>
         </div>
-        <div className="navbar__avatar">
-          <img 
-            src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" 
-            alt="Profile"
-          />
+        <div 
+          className="navbar__profile"
+          onMouseEnter={() => setShowDropdown(true)}
+          onMouseLeave={() => setShowDropdown(false)}
+        >
+          <div className="navbar__avatar">
+            <img 
+              src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" 
+              alt="Profile"
+            />
+            <span className="navbar__dropdown-arrow">▼</span>
+          </div>
+          
+          {showDropdown && (
+            <div className="navbar__dropdown">
+              <div className="navbar__dropdown-item">
+                <span className="navbar__dropdown-avatar">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png" alt="Profile" />
+                </span>
+                <span>{user?.name || 'User'}</span>
+              </div>
+              <div className="navbar__dropdown-divider"></div>
+              <div className="navbar__dropdown-item navbar__dropdown-item--clickable" onClick={handleLogout}>
+                Sign out of MovieFlix
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </nav>

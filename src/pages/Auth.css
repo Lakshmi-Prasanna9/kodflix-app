@@ -1,0 +1,372 @@
+/* Auth Page Styles */
+.auth-page {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-page__background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+}
+
+.auth-page__background img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.auth-page__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  background-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.8) 0%,
+    rgba(0, 0, 0, 0.4) 60%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+/* Navbar */
+.auth-page__navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 4%;
+  position: relative;
+  z-index: 10;
+}
+
+.auth-page__logo {
+  color: #e50914;
+  font-size: 28px;
+  font-weight: 900;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.auth-page__signin {
+  background-color: #e50914;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.auth-page__signin:hover {
+  background-color: #f40612;
+}
+
+/* Content */
+.auth-page__content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Auth Form */
+.auth-form {
+  background: rgba(0, 0, 0, 0.75);
+  padding: 60px 68px 40px;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 450px;
+  box-sizing: border-box;
+}
+
+.auth-form--signup {
+  background: transparent;
+  max-width: 800px;
+  text-align: center;
+  padding: 20px;
+}
+
+.auth-form__title {
+  color: white;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 28px;
+}
+
+.auth-form--signup .auth-form__title {
+  font-size: 48px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.auth-form__subtitle {
+  color: white;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+.auth-form__description {
+  color: white;
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.auth-form__text {
+  color: #8c8c8c;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+/* Error Message */
+.auth-form__error {
+  background: #e87c03;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+/* Form Groups */
+.auth-form__group {
+  margin-bottom: 16px;
+}
+
+.auth-form__group--inline {
+  display: flex;
+  gap: 8px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* Inputs */
+.auth-form__input {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 4px;
+  background: #333;
+  color: white;
+  font-size: 16px;
+  box-sizing: border-box;
+  outline: none;
+  transition: background 0.2s;
+}
+
+.auth-form__input:focus {
+  background: #454545;
+}
+
+.auth-form__input::placeholder {
+  color: #8c8c8c;
+}
+
+.auth-form__input--large {
+  flex: 1;
+  padding: 20px 16px;
+  font-size: 18px;
+}
+
+.auth-form__input--readonly {
+  background: #666;
+  cursor: not-allowed;
+}
+
+/* Buttons */
+.auth-form__button {
+  width: 100%;
+  padding: 16px;
+  background: #e50914;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 24px;
+}
+
+.auth-form__button:hover {
+  background: #f40612;
+}
+
+.auth-form__button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.auth-form__button--large {
+  width: auto;
+  padding: 16px 32px;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.auth-form__button--large svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Options */
+.auth-form__options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  color: #b3b3b3;
+  font-size: 13px;
+}
+
+.auth-form__remember {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.auth-form__remember input {
+  width: 16px;
+  height: 16px;
+  accent-color: #737373;
+}
+
+.auth-form__help {
+  color: #b3b3b3;
+  text-decoration: none;
+}
+
+.auth-form__help:hover {
+  text-decoration: underline;
+}
+
+/* Footer */
+.auth-form__footer {
+  margin-top: 60px;
+  color: #737373;
+}
+
+.auth-form__signup {
+  color: #737373;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.auth-form__link {
+  color: white;
+  text-decoration: none;
+}
+
+.auth-form__link:hover {
+  text-decoration: underline;
+}
+
+.auth-form__recaptcha {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Page Footer */
+.auth-page__footer {
+  background: rgba(0, 0, 0, 0.75);
+  padding: 30px 4%;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-page__footer-content {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.auth-page__footer-title {
+  color: #757575;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+.auth-page__footer-links {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.auth-page__footer-links a {
+  color: #757575;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.auth-page__footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* Loading Spinner */
+.auth-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #141414;
+}
+
+.auth-loading__spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #333;
+  border-top-color: #e50914;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .auth-form {
+    padding: 40px 20px;
+    max-width: 100%;
+  }
+
+  .auth-form--signup .auth-form__title {
+    font-size: 32px;
+  }
+
+  .auth-form__group--inline {
+    flex-direction: column;
+  }
+
+  .auth-form__button--large {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .auth-page__footer-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .auth-page__navbar {
+    padding: 20px;
+  }
+}
